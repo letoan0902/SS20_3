@@ -1,0 +1,31 @@
+@baseUrl = http://localhost:8080
+
+###
+# @name login
+POST {{baseUrl}}/api/inventory/auth/login
+Content-Type: application/json
+
+{
+  "username": "demo",
+  "password": "123456"
+}
+
+###
+GET {{baseUrl}}/api/inventory/orders/my-summary
+Authorization: Bearer {{login.response.body.$.access_token}}
+
+###
+POST {{baseUrl}}/api/inventory/auth/logout
+Authorization: Bearer {{login.response.body.$.access_token}}
+
+###
+GET {{baseUrl}}/api/inventory/orders/my-summary
+Authorization: Bearer {{login.response.body.$.access_token}}
+
+###
+POST {{baseUrl}}/api/inventory/auth/refresh
+Content-Type: application/json
+
+{
+  "refresh_token": "{{login.response.body.$.refresh_token}}"
+}
